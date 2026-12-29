@@ -1,0 +1,6 @@
+{
+  "name": "Block Duplicator",
+  "description": "Interactive 3D Minecraft sandbox with Block Duplicator, full English and Persian (RTL) support, AI-powered Villager chat with 8 HP health, villages, flyable airplanes, customizable world size, stone types, water and lava missiles, and Voice Control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

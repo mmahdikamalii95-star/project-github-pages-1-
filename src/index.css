@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Vazirmatn", system-ui, sans-serif;
+  --font-sans: "DM Sans", "Vazirmatn", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Vazirmatn", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #161b17;
+    color: #f3f2ee;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Critical for Persian/Farsi cursive joining: use Vazirmatn and never apply letter-spacing */
+  html[dir="rtl"],
+  html[dir="rtl"] body,
+  html[dir="rtl"] #root {
+    font-family: "Vazirmatn", "DM Sans", system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  html[dir="rtl"] .font-display-auto,
+  html[dir="rtl"] h1,
+  html[dir="rtl"] h2,
+  html[dir="rtl"] h3 {
+    font-family: "Vazirmatn", system-ui, sans-serif;
+    letter-spacing: 0 !important;
+  }
+
+  html[dir="rtl"] * {
+    letter-spacing: normal;
+  }
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.ltr-nums {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Crisp custom range sliders for the configuration menu */
+input[type="range"].mc-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: #2c332d;
+  border-radius: 3px;
+  outline: none;
+}
+
+input[type="range"].mc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #34d399;
+  border: 2px solid #064e3b;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].mc-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #6ee7b7;
+}
+
+input[type="range"].mc-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: #34d399;
+  border: 2px solid #064e3b;
+  cursor: pointer;
+}
+
+/* Clean custom scrollbar inside configuration menu */
+.mc-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.mc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mc-scroll::-webkit-scrollbar-thumb {
+  background: #3a443c;
+  border-radius: 3px;
+}
+
+.mc-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4b584d;
+}
